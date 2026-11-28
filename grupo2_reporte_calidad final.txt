@@ -1,0 +1,42 @@
+GRUPO 2 - REPORTE DE CALIDAD DE DATOS
+Pregunta: ¿Cómo varía la rentabilidad de las ventas según la región geográfica y qué factores (descuentos, costos de envío y categorías) se relacionan con los márgenes negativos?
+
+Fuente: Global Superstore - Kaggle. Período: 2011-01-01 a 2014-12-31.
+Ventas revisadas: 51290. Ventas preparadas: 51290.
+
+REPORTE ISO/IEC 25012
+Característica                                                                          Resultado                                                         Valoración                                                Qué hicimos
+   Completitud                            Campos clave completos: 100.00% antes y 100.00% después                       Revisar también código postal y responsables Conservamos los campos necesarios y documentamos faltantes
+     Exactitud Reglas de cantidades, ventas, descuentos y envíos: 100.00% antes y 100.00% después                                   Solo se comprobaron estas reglas                     Separamos los registros que no cumplen
+  Consistencia                                   Fechas en orden: 100.00% antes y 100.00% después La unión conserva las filas; hay diferencias de nombres regionales                  Validamos fechas y documentamos AMEA/EMEA
+  Credibilidad               Ventas descargadas de Kaggle; Returns y People aportados al proyecto                          No se verificó cada venta con otra fuente               Citamos el origen y dejamos las limitaciones
+    Actualidad                                          Compras desde 2011-01-01 hasta 2014-12-31                                      Datos históricos, no actuales            Limitamos las conclusiones al período observado
+
+DECISIONES DE LIMPIEZA
+                    Problema  Casos               Decisión                                             Motivo
+         Código postal vacío  41296 No utilizar la columna             No es necesaria para comparar regiones
+     Devolución sin registro  49047    Marcar Sin registro         No se puede afirmar que no hubo devolución
+Responsable sin coincidencia   5029     Marcar Sin asignar Los nombres de región no coinciden en ambas tablas
+   Datos fuera de las reglas      0  Separar para revisión       No deben alterar los resultados del análisis
+             Filas idénticas      0      Quitar duplicadas                  Evitar contar una venta dos veces
+      Ganancias muy alejadas   9755     Conservar y marcar                           Pueden ser ventas reales
+
+CONCLUSIONES Y RECOMENDACIONES
+1. La región con menor margen es Southeast Asia (2.02%). La de mayor margen es Canada (26.62%).
+2. El tramo de descuento con mayor porcentaje de operaciones con pérdida es 'Más de 40 %' (98.43%).
+3. La región con mayor costo de envío respecto a sus ventas es Africa (11.25%). Esto no demuestra que el envío causó pérdidas.
+4. La categoría con menor margen total es Furniture (6.94%).
+5. Conviene revisar descuentos y categorías con pérdidas en las regiones de menor margen.
+6. Los datos son históricos y no permiten asegurar por sí solos las causas de las pérdidas ni tomar decisiones actuales sin información adicional.
+
+LIMITACIONES
+No se comprobaron todos los registros con otra fuente. Hay nombres de regiones que no coinciden entre tablas. Las devoluciones solo incluyen pedidos registrados en Returns. No se conoce si el costo de envío ya está descontado de Profit. Las relaciones observadas no prueban causas. Los datos son históricos.
+
+RESPUESTA A LA PREGUNTA Y RECOMENDACIONES FINALES
+Respuesta: la rentabilidad varía de 2.02% (Southeast Asia) a 26.62% (Canada). Los márgenes negativos se relacionan sobre todo con descuentos mayores al 20 % y con la categoría Furniture; el costo de envío pesa de forma similar en todas las regiones (10.3%-11.2% de las ventas).
+- Sin descuento el margen es 25.32%; con más de 40 % es -74.13% y el 98.43% de esas ventas pierde.
+- Las ventas con más de 20 % de descuento suman -814,682 de resultado, equivalente al 55.5% de la ganancia neta, con solo el 15.3% de la facturación.
+- Subcategoría con menor margen: Tables (-8.46%). Combinación región-categoría con menor margen: Southeast Asia - Furniture (-2.32%).
+Recomendación 1: establecer un tope de 20 % de descuento en el sistema de ventas; los descuentos mayores requieren autorización de gerencia.
+Recomendación 2: auditar precios y descuentos de Furniture, empezando por Tables y por Southeast Asia.
+Limitación: los datos son de 2011-2014 y muestran relaciones, no causas; las medidas deben validarse con datos actuales.
